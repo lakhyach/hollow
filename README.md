@@ -10,7 +10,7 @@ A 2D top-down pixel-art roguelike shooter built in Unity. Fight through five lev
 
 ## Play it
 
-**[Play in your browser on itch.io](https://markyu615.itch.io/descent-into-madness)**
+**[Play the portfolio edition in your browser](https://lakhyach.github.io/Descent-In-To-Madness-Portfolio/)**\n\n[Original team demo on itch.io](https://markyu615.itch.io/descent-into-madness)
 
 **[Download the portfolio Windows x64 build (v1.1.0)](https://github.com/lakhyach/Descent-In-To-Madness-Portfolio/releases/download/v1.1.0/DescentIntoMadness-Windows-x64-v1.1.0.zip)**
 
@@ -22,7 +22,7 @@ https://markyu615.itch.io/descent-into-madness
 
 ## Tech
 
-- **Engine:** Unity `2022.3.9f1` (LTS)
+- **Engine:** Unity `2022.3.62f1` (LTS)
 - **Language:** C# (~150 scripts under `Assets/_Resources/_Scripts`)
 - **Rendering:** Universal Render Pipeline (URP) with 2D lighting and post-processing
 - **Editor / IDE:** Visual Studio 2022
@@ -81,7 +81,7 @@ No standalone screenshots are committed to this repository yet. For live gamepla
 
 ## Run / open locally
 
-This is a Unity project. The fastest way to play is the [itch.io build](https://markyu615.itch.io/descent-into-madness); to work with the source, open it in the matching Unity version.
+This is a Unity project. The fastest way to play is the [live browser build](https://lakhyach.github.io/Descent-In-To-Madness-Portfolio/); the original team demo remains on [itch.io](https://markyu615.itch.io/descent-into-madness).
 
 **Open in Unity (recommended for development)**
 
@@ -97,7 +97,7 @@ This is a Unity project. The fastest way to play is the [itch.io build](https://
 
 Open the generated `DescentIntoMadness.exe` to play. To create a fresh build, use **Tools → Portfolio → Build Windows (Mono)** in Unity. Supply `-runSeed 12345` on the command line to load a specific challenge seed.
 
-The original WebGL demo is included in `Final-Build-WEBGL/` (and `Final-Build-WEBGL.zip`). It predates the portfolio additions; rebuild WebGL from this project to publish the daily challenge and persistence changes.
+The live browser edition is built from this portfolio branch and includes the daily challenge changes. The original team demo is still available on itch.io.
 
 ## System requirements
 

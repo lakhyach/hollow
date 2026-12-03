@@ -78,21 +78,31 @@ public static class PortfolioBuild
             throw new InvalidOperationException("No enabled scenes are configured in Build Settings.");
         }
 
-        BuildReport report = BuildPipeline.BuildPlayer(new BuildPlayerOptions
+        bool originalDecompressionFallback = PlayerSettings.WebGL.decompressionFallback;
+        try
         {
-            scenes = scenes,
-            locationPathName = outputPath,
-            target = BuildTarget.WebGL,
-            options = BuildOptions.None
-        });
+            // Static hosts such as GitHub Pages cannot configure Content-Encoding headers.
+            PlayerSettings.WebGL.decompressionFallback = true;
+            BuildReport report = BuildPipeline.BuildPlayer(new BuildPlayerOptions
+            {
+                scenes = scenes,
+                locationPathName = outputPath,
+                target = BuildTarget.WebGL,
+                options = BuildOptions.None
+            });
 
-        if (report.summary.result != BuildResult.Succeeded)
-        {
-            throw new InvalidOperationException(
-                $"WebGL build failed with result {report.summary.result}.");
+            if (report.summary.result != BuildResult.Succeeded)
+            {
+                throw new InvalidOperationException(
+                    $"WebGL build failed with result {report.summary.result}.");
+            }
+
+            Debug.Log($"WebGL build completed: {report.summary.outputPath}");
         }
-
-        Debug.Log($"WebGL build completed: {report.summary.outputPath}");
+        finally
+        {
+            PlayerSettings.WebGL.decompressionFallback = originalDecompressionFallback;
+        }
     }
 
     private static void RemoveAdditiveMenuEventSystemDuplicate()
