@@ -14,7 +14,8 @@
 
 ## Play
 
-- **[Play HOLLOW in your browser](https://lakhyach.github.io/hollow/)** — desktop WebGL build, no install.
+- **[Play HOLLOW in your browser](https://hollow-playable-game.onrender.com/)** — desktop WebGL build, no install.
+- [GitHub Pages mirror](https://lakhyach.github.io/hollow/) — the same game on an alternate host.
 - **[Download the latest WebGL package](https://github.com/lakhyach/hollow/releases/latest)**.
 - **[Download the Windows x64 build](https://github.com/lakhyach/hollow/releases/latest)**.
 - [View the original student project](https://markyu615.itch.io/descent-into-madness).

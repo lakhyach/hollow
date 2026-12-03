@@ -5,6 +5,8 @@
 - Keep the operating-system cursor visible and unlocked; remove the stuck coral placeholder cursor sprite.
 - Replace the title-screen personal-name footer with a clear portfolio-edition attribution notice that points to the repository credits.
 - Replace the landing-page credits/history block with a concise run-loop guide; keep full attribution and asset terms in `CREDITS.md`.
+- Keep the full HOLLOW title artwork visible across desktop and mobile layouts, and simplify the landing-page brand header.
+- Make Render the primary public play link and retain GitHub Pages as a mirror.
 
 
 ## 1.2.0 — HOLLOW portfolio edition
