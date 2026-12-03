@@ -76,9 +76,9 @@ public sealed class MobileTouchControls
         moveBase.gameObject.SetActive(false);
         aimBase.gameObject.SetActive(false);
 
-        // Keep navigation in the top safe corners, clear of the active thumb zones.
-        pauseButton = MakeActionButton(root.transform, "PAUSE", new Vector2(0.07f, 0.93f), new Vector2(66f, 36f), false, TouchAction.Pause);
-        mapButton = MakeActionButton(root.transform, "MAP", new Vector2(0.16f, 0.93f), new Vector2(60f, 36f), false, TouchAction.Map);
+        // Use the side gutters in landscape, away from the in-game HUD and thumb sticks.
+        pauseButton = MakeActionButton(root.transform, "PAUSE", new Vector2(0.055f, 0.50f), new Vector2(66f, 36f), false, TouchAction.Pause);
+        mapButton = MakeActionButton(root.transform, "MAP", new Vector2(0.94f, 0.56f), new Vector2(60f, 36f), false, TouchAction.Map);
 
         rollButton = MakeActionButton(root.transform, "ROLL", new Vector2(0.93f, 0.12f), new Vector2(66f, 58f), true, TouchAction.Roll);
         useButton = MakeActionButton(root.transform, "USE", new Vector2(0.78f, 0.28f), new Vector2(58f, 40f), false, TouchAction.Use);
