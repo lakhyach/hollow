@@ -2,8 +2,9 @@ HOLLOW — PLAYABLE PORTFOLIO EDITION
 
 Play online: https://lakhyach.github.io/hollow/
 Source and releases: https://github.com/lakhyach/hollow
+Attribution and asset terms: https://github.com/lakhyach/hollow/blob/master/CREDITS.md
 
-This WebGL package is an attributed portfolio edition of the University of Western Ontario student project Descent into Madness. It is not a from-scratch remake. Original team: ZhenXiao Yu (Mark Yu), Mahira Moftah, Dana Al-Kiwifi, and Madeline Veysey.
+HOLLOW is an attributed portfolio extension of an existing University of Western Ontario student project. The title screen uses a concise provenance notice; the source repository preserves the original team credits and known third-party asset sources in CREDITS.md.
 
 Controls: WASD move, mouse aim, click fire, R reload, E interact, 1–9 switch weapons, Tab map, Escape pause, Space dodge.
 
