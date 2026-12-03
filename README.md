@@ -10,7 +10,11 @@ A 2D top-down pixel-art roguelike shooter built in Unity. Fight through five lev
 
 ## Play it
 
-**[Play the portfolio edition in your browser](https://lakhyach.github.io/Descent-In-To-Madness-Portfolio/)**\n\n[Original team demo on itch.io](https://markyu615.itch.io/descent-into-madness)
+**[Play the portfolio edition in your browser](https://lakhyach.github.io/Descent-In-To-Madness-Portfolio/)**
+
+**[Download the WebGL build (v1.1.0)](https://github.com/lakhyach/Descent-In-To-Madness-Portfolio/releases/download/v1.1.0/DescentIntoMadness-WebGL-v1.1.0.zip)**
+
+[Original team demo on itch.io](https://markyu615.itch.io/descent-into-madness)
 
 **[Download the portfolio Windows x64 build (v1.1.0)](https://github.com/lakhyach/Descent-In-To-Madness-Portfolio/releases/download/v1.1.0/DescentIntoMadness-Windows-x64-v1.1.0.zip)**
 
