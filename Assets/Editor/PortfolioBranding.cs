@@ -9,7 +9,7 @@ using UnityEngine.UI;
 public static class PortfolioBranding
 {
     private const string ProductName = "HOLLOW";
-    private const string PortfolioVersion = "1.2.1";
+    private const string PortfolioVersion = "1.2.2";
     private const string IconPath = "Assets/_Branding/HollowIcon.png";
     private const string OriginalTitlePath = "Assets/_Resources/Textures/Sprites/UI/2D UI Pack/Sprites/TitleBG.png";
     private const string HollowTitlePath = "Assets/_Branding/HollowTitleBG.png";
@@ -126,9 +126,10 @@ public static class PortfolioBranding
                 else if (label.StartsWith("Game by ", StringComparison.OrdinalIgnoreCase) ||
                          label.StartsWith("Original team:", StringComparison.OrdinalIgnoreCase) ||
                          label.StartsWith("Based on an existing student project", StringComparison.OrdinalIgnoreCase) ||
-                         label.StartsWith("An independent extension of an existing student game", StringComparison.OrdinalIgnoreCase))
+                         label.StartsWith("An independent extension of an existing student game", StringComparison.OrdinalIgnoreCase) ||
+                         label.StartsWith("FIVE FLOORS BELOW", StringComparison.OrdinalIgnoreCase))
                 {
-                    text.text = "An independent extension of an existing student game · provenance in CREDITS.md\nHOLLOW · v1.2.1";
+                    text.text = "FIVE FLOORS BELOW. ONE SIGNAL LEFT.\nDescend, survive, and trace the source.";
                     EditorUtility.SetDirty(text);
                     creditsCount++;
                 }
@@ -151,6 +152,6 @@ public static class PortfolioBranding
             throw new InvalidOperationException("Unity could not save the updated Character Selector scene.");
         }
 
-        Debug.Log($"Updated {titleImageCount} title image(s), {characterNameCount} class label(s), and the attribution notice.");
+        Debug.Log($"Updated {titleImageCount} title image(s), {characterNameCount} class label(s), and the title copy.");
     }
 }

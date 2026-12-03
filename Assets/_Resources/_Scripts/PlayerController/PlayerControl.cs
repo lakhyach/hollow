@@ -22,6 +22,8 @@ public class PlayerControl : MonoBehaviour
     private WaitForFixedUpdate waitForFixedUpdate;
     private float playerRollCooldownTimer = 0f;
     private bool isPlayerMovementDisabled = false;
+    private MobileTouchControls mobileControls;
+    private float mobileContextRefreshTimer;
 
     [HideInInspector] public bool isPlayerRolling = false;
 
@@ -36,6 +38,7 @@ public class PlayerControl : MonoBehaviour
         waitForFixedUpdate = new WaitForFixedUpdate();
         SetStartingWeapon();
         SetPlayerAnimationSpeed();
+        mobileControls = MobileTouchControls.CreateIfSupported();
 
     }
 
@@ -60,13 +63,57 @@ public class PlayerControl : MonoBehaviour
 
     private void Update()
     {
+        if (mobileControls != null)
+        {
+            MobileTouchControls.SetMapMode(GameManager.Instance != null && GameManager.Instance.gameState == GameState.dungeonOverviewMap);
+            mobileControls.ReadTouches();
+            if (mobileControls.PausePressed && GameManager.Instance != null)
+            {
+                GameManager.Instance.PauseGameMenu();
+            }
+            if (mobileControls.MapPressed && GameManager.Instance != null)
+            {
+                GameManager.Instance.ToggleDungeonMapFromTouch();
+                MobileTouchControls.SetMapMode(GameManager.Instance.gameState == GameState.dungeonOverviewMap);
+            }
+            if (mobileControls.FullscreenPressed)
+            {
+                Screen.fullScreen = !Screen.fullScreen;
+            }
+        }
         if (isPlayerMovementDisabled)
             return;
         if (isPlayerRolling) return;
+        RefreshMobileContextActions();
         MovementInput();
         WeaponInput();
         UseItemInput();
         PlayerRollCooldownTimer();
+    }
+
+    private void RefreshMobileContextActions()
+    {
+        if (mobileControls == null) return;
+        mobileContextRefreshTimer -= Time.deltaTime;
+        if (mobileContextRefreshTimer > 0f) return;
+        mobileContextRefreshTimer = 0.2f;
+
+        bool canUseNearby = false;
+        Collider2D[] nearby = Physics2D.OverlapCircleAll(player.GetPlayerPosition(), 2f);
+        for (int i = 0; i < nearby.Length; i++)
+        {
+            if (nearby[i].GetComponent<IUseable>() == null) continue;
+            canUseNearby = true;
+            break;
+        }
+        mobileControls.SetUseAvailable(canUseNearby);
+
+        Weapon weapon = player.activeWeapon.GetCurrentWeapon();
+        bool canReload = weapon != null && !weapon.isWeaponReloading &&
+            weapon.weaponClipRemainingAmmo < weapon.weaponDetails.weaponClipAmmoCapacity &&
+            (weapon.weaponRemainingAmmo >= weapon.weaponDetails.weaponClipAmmoCapacity || weapon.weaponDetails.hasInfiniteAmmo);
+        mobileControls.SetReloadAvailable(canReload);
+        mobileControls.SetWeaponCyclingAvailable(player.weaponList.Count > 1);
     }
 
 
@@ -75,6 +122,22 @@ public class PlayerControl : MonoBehaviour
         float horizontalMovement = Input.GetAxisRaw("Horizontal");
         float verticalMovement = Input.GetAxisRaw("Vertical");
         bool rightMouseButtonDown = Input.GetKeyDown(KeyCode.LeftShift) || Input.GetKeyDown(KeyCode.RightShift) || Input.GetKeyDown(KeyCode.Space);
+
+        if (mobileControls != null)
+        {
+            Vector2 touchMove = mobileControls.Move;
+            if (touchMove.sqrMagnitude > 0.01f)
+            {
+                horizontalMovement = touchMove.x;
+                verticalMovement = touchMove.y;
+            }
+            rightMouseButtonDown |= mobileControls.RollPressed;
+            if (mobileControls.RollPressed && horizontalMovement == 0f && verticalMovement == 0f)
+            {
+                horizontalMovement = mobileControls.Aim.x;
+                verticalMovement = mobileControls.Aim.y;
+            }
+        }
 
         Vector2 direction = new Vector2(horizontalMovement, verticalMovement);
         if (horizontalMovement != 0f && verticalMovement != 0f)
@@ -144,7 +207,15 @@ public class PlayerControl : MonoBehaviour
 
     private void AimWeaponInput(out Vector3 weaponDirection, out float weaponAngleDegrees, out float playerAngleDegrees, out AimDirection playerAimDirection)
     {
-        Vector3 mouseWorldPosition = HelperUtilities.GetMouseWorldPosition();
+        Vector3 mouseWorldPosition;
+        if (mobileControls != null && mobileControls.HasAim)
+        {
+            mouseWorldPosition = transform.position + (Vector3)(mobileControls.Aim.normalized * 8f);
+        }
+        else
+        {
+            mouseWorldPosition = HelperUtilities.GetMouseWorldPosition();
+        }
         weaponDirection = (mouseWorldPosition - player.activeWeapon.GetShootPosition());
         Vector3 playerDirection = (mouseWorldPosition - transform.position);
         weaponAngleDegrees = HelperUtilities.GetAngleFromVector(weaponDirection);
@@ -155,7 +226,8 @@ public class PlayerControl : MonoBehaviour
 
     private void FireWeaponInput(Vector3 weaponDirection, float weaponAngleDegrees, float playerAngleDegrees, AimDirection playerAimDirection)
     {
-        if (Input.GetMouseButton(0))
+        bool firing = Input.GetMouseButton(0) || (mobileControls != null && mobileControls.FireHeld);
+        if (firing)
         {
             player.fireWeaponEvent.CallFireWeaponEvent(true, leftMouseDownPreviousFrame, playerAimDirection, playerAngleDegrees, weaponAngleDegrees, weaponDirection);
             leftMouseDownPreviousFrame = true;
@@ -168,6 +240,11 @@ public class PlayerControl : MonoBehaviour
 
     private void SwitchWeaponInput()
     {
+        if (mobileControls != null)
+        {
+            if (mobileControls.NextWeaponPressed) NextWeapon();
+            if (mobileControls.PreviousWeaponPressed) PreviousWeapon();
+        }
         // if (Input.mouseScrollDelta.y < 0f){
         //     PreviousWeapon();
         // }
@@ -271,7 +348,7 @@ public class PlayerControl : MonoBehaviour
         if (currentWeapon.isWeaponReloading) return;
         if (currentWeapon.weaponRemainingAmmo < currentWeapon.weaponDetails.weaponClipAmmoCapacity && !currentWeapon.weaponDetails.hasInfiniteAmmo) return;
         if (currentWeapon.weaponClipRemainingAmmo == currentWeapon.weaponDetails.weaponClipAmmoCapacity) return;
-        if (Input.GetKeyDown(KeyCode.R))
+        if (Input.GetKeyDown(KeyCode.R) || (mobileControls != null && mobileControls.ReloadPressed))
         {
             player.reloadWeaponEvent.CallReloadWeaponEvent(player.activeWeapon.GetCurrentWeapon(), 0);
         }
@@ -279,7 +356,7 @@ public class PlayerControl : MonoBehaviour
 
     private void UseItemInput()
     {
-        if (Input.GetKeyDown(KeyCode.E))
+        if (Input.GetKeyDown(KeyCode.E) || (mobileControls != null && mobileControls.UsePressed))
         {
             float useItemRadius = 2f;
             Collider2D[] collider2DArray = Physics2D.OverlapCircleAll(player.GetPlayerPosition(), useItemRadius);

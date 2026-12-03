@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.2.2 — mobile play
+
+- Add touch-only floating movement and aim sticks, with aim-to-fire and clamped touch origins.
+- Show dodge, pause, map, reload, interaction, and weapon-cycle controls only on mobile and tablet devices, and only show contextual actions when available.
+- Request fullscreen landscape when a mobile player starts a run; show a landscape prompt when the browser blocks orientation locking.
+- Use circular, translucent thumbstick feedback and update the field guide to describe the touch layout.
+
 ## 1.2.1 — cursor and title-screen polish
 
 - Keep the operating-system cursor visible and unlocked; remove the stuck coral placeholder cursor sprite.

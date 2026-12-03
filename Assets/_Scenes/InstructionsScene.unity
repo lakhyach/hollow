@@ -317,12 +317,10 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "In the shadowed recesses of the mind, where fear intertwines with reality,
-    lies the realm of Karnoxia\u2014a dimension birthed from the darkest corners
-    of human consciousness. Here, the fabric of reality is thin, and the barriers
-    that separate the worlds are as fragile as the sanity of those who dare to tread
-    its maddened halls. You are a detective, seasoned in the ways of the world but
-    unprepared for the horrors that lurk in spaces unseen by mortal eyes."
+  m_text: "A signal is bleeding through the sealed floors beneath the old district.
+    Every descent changes the maze, and every encounter takes something from you.
+    Search each level for the route down, hold your ground when the dark closes in,
+    and reach the source before your last trace of sanity disappears."
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: dfe1ba23c638bec49a583843476bb5c9, type: 2}
   m_sharedMaterial: {fileID: 8120199949304618070, guid: dfe1ba23c638bec49a583843476bb5c9, type: 2}
@@ -456,7 +454,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Kornorxia Survival guide
+  m_text: HOLLOW FIELD MANUAL
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: dfe1ba23c638bec49a583843476bb5c9, type: 2}
   m_sharedMaterial: {fileID: 8120199949304618070, guid: dfe1ba23c638bec49a583843476bb5c9, type: 2}
@@ -590,22 +588,20 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: 'Movement: ''WASD'' keys for navigation, mouse to aim.
+  m_text: 'DESKTOP
+    Move: WASD or arrow keys. Aim with the mouse and hold left click to fire.
+    Dodge: Hold Shift or Space while moving.
+    Reload: Press R. Use nearby objects: press E. Map: hold Tab and click a cleared room.
 
-    Evasive Action:
-    Left/Right Shift/ Space (hold during movement) for invulnerability roll.
+    MOBILE
+    Hold the left stick to move. Drag the right stick to aim and fire.
+    Use FIRE to shoot without aiming, ROLL to dodge, USE near objects, RELOAD for ammo.
+    NEXT and PREV cycle weapons.
+    Tap MAP to view the dungeon and tap it again to return. Tap PAUSE to open the run menu.
+    Tap FULL to expand the game; landscape gives the clearest view.
 
-    Attack:
-    Left mouse button to fire. Charge weapons like the laser by holding before release.
-
-    Map
-    Access: ''Tab'' key to display dungeon overview. Click on visited rooms for fast
-    travel.
-
-    Reload: Left mouse click on empty or ''R'' key for immediate reload.
-
-    Item
-    Use: ''E'' key to use items, flip tables for cover, and open chests for loot.'
+    FIELD NOTES
+    Search each floor, watch your sanity, and find the exit to descend.'
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: dfe1ba23c638bec49a583843476bb5c9, type: 2}
   m_sharedMaterial: {fileID: 8120199949304618070, guid: dfe1ba23c638bec49a583843476bb5c9, type: 2}

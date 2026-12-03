@@ -28,15 +28,23 @@ public class DungeonMap : SingletonMonobehaviour<DungeonMap>
 
     private void Update()
     {
-        if (Input.GetMouseButtonDown(0) && GameManager.Instance.gameState == GameState.dungeonOverviewMap)
+        bool touchPressed = false;
+        Vector2 touchPosition = Vector2.zero;
+        if (Input.touchCount > 0 && Input.GetTouch(0).phase == TouchPhase.Began)
         {
-            GetRoomClicked();
+            touchPressed = true;
+            touchPosition = Input.GetTouch(0).position;
+        }
+        if ((Input.GetMouseButtonDown(0) || touchPressed) && GameManager.Instance.gameState == GameState.dungeonOverviewMap)
+        {
+            if (touchPressed) GetRoomClicked(touchPosition);
+            else GetRoomClicked(Input.mousePosition);
         }
     }
 
-    private void GetRoomClicked()
+    private void GetRoomClicked(Vector2 screenPosition)
     {
-        Vector3 worldPosition = dungeonMapCamera.ScreenToWorldPoint(Input.mousePosition);
+        Vector3 worldPosition = dungeonMapCamera.ScreenToWorldPoint(screenPosition);
         worldPosition = new Vector3(worldPosition.x, worldPosition.y, 0f);
         Collider2D[] collider2DArray = Physics2D.OverlapCircleAll(new Vector2(worldPosition.x, worldPosition.y), 1f);
         foreach (Collider2D collider2D in collider2DArray)

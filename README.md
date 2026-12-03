@@ -12,18 +12,18 @@
 
 ## Play
 
-- **[Play HOLLOW in your browser](https://hollow-playable-game.onrender.com/)** — desktop WebGL build, no install.
+- **[Play HOLLOW in your browser](https://hollow-playable-game.onrender.com/)** — WebGL build for desktop and touch devices, no install.
 - [GitHub Pages mirror](https://lakhyach.github.io/hollow/) — the same game on an alternate host.
 - **[Download the latest WebGL package](https://github.com/lakhyach/hollow/releases/latest)**.
 - **[Download the Windows x64 build](https://github.com/lakhyach/hollow/releases/latest)**.
 
-The browser build requires a desktop browser with WebGL and keyboard/mouse input. Touch controls are not currently provided. The current player-facing interface and instructions are in English; localization is not included.
+The browser build requires WebGL. Desktop play uses a keyboard and mouse; phones and tablets use floating twin sticks and touch actions. Starting a run requests fullscreen landscape on browsers that support orientation locking. Some browsers, including iOS Safari in a regular browser tab, do not allow a site to force screen rotation; those players will get a landscape prompt. The current player-facing interface and instructions are in English; localization is not included.
 
 ## Features
 
 - Five-floor dungeon runs assembled from room templates.
 - Three playable classes with different health, movement, and starting equipment.
-- Twin-stick-style movement and mouse-aimed combat.
+- Desktop keyboard/mouse and mobile twin-stick movement, aim, and combat.
 - Multiple firearm patterns, magazines, reload times, pickups, and chests.
 - Sanity effects, dodge rolls, breakable props, and cover.
 - Boss rooms, escalating encounters, score combos, and a minimap for cleared rooms.
@@ -37,6 +37,9 @@ The browser build requires a desktop browser with WebGL and keyboard/mouse input
 | `W`, `A`, `S`, `D` | Move |
 | Mouse | Aim |
 | Left mouse button | Fire |
+| Touch and drag the left half | Move; the stick appears under the thumb |
+| Touch and drag the right half | Aim and fire; keep dragging to track targets |
+| Touch action buttons | Dodge, available reload/use, weapon cycle, map, pause |
 | `R` | Reload |
 | `E` | Interact with chests and tables |
 | `1`–`9` | Switch to a collected weapon |

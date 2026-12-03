@@ -346,6 +346,20 @@ public class GameManager : SingletonMonobehaviour<GameManager>
             previousGameState = GameState.gamePaused;
 
         }
+
+        MobileTouchControls.SetVisible(gameState != GameState.gamePaused);
+    }
+
+    public void ToggleDungeonMapFromTouch()
+    {
+        if (gameState == GameState.dungeonOverviewMap)
+        {
+            DungeonMap.Instance.ClearDungeonOverViewMap();
+        }
+        else if (gameState == GameState.playingLevel || gameState == GameState.bossStage)
+        {
+            DisplayDungeonOverviewMap();
+        }
     }
 
 
