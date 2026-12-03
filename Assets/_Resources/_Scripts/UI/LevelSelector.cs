@@ -10,6 +10,7 @@ public class LevelSelector : MonoBehaviour
     public void SelectLevel(int levelIndex)
     {
         levelToLoadIndex = levelIndex; // Store the level index when a level is selected
+        DailyChallengeRun.BeginRun();
         SceneManager.LoadSceneAsync("MainGameScene", LoadSceneMode.Single);
         SceneManager.sceneLoaded += OnSceneLoaded;
     }

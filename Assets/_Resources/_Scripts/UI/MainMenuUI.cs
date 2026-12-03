@@ -47,6 +47,7 @@ public class MainMenuUI : MonoBehaviour
 
     public void PlayGame()
     {
+        DailyChallengeRun.BeginRun();
         SceneManager.LoadScene("MainGameScene");
     }
 
