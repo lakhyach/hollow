@@ -3,8 +3,8 @@
 ## 1.2.1 — cursor and title-screen polish
 
 - Keep the operating-system cursor visible and unlocked; remove the stuck coral placeholder cursor sprite.
-- Replace the title-screen personal-name footer with a clear portfolio-edition attribution notice that points to the repository credits.
-- Replace the landing-page credits/history block with a concise run-loop guide; keep full attribution and asset terms in `CREDITS.md`.
+- Replace the title-screen personal-name footer with a concise provenance notice.
+- Replace the landing-page history block with a run-loop guide.
 - Keep the full HOLLOW title artwork visible across desktop and mobile layouts, and simplify the landing-page brand header.
 - Make Render the primary public play link and retain GitHub Pages as a mirror.
 
@@ -18,4 +18,4 @@
 - Added daily challenge seed support and safer high-score persistence migration from the previous save location.
 - Added project documentation, design-system notes, build instructions, and a detailed credits register.
 
-HOLLOW is an attributed portfolio extension of the original University of Western Ontario student project. See [CREDITS.md](CREDITS.md) for its original team and known third-party assets.
+HOLLOW extends the University of Western Ontario student project listed in `CREDITS.md`.

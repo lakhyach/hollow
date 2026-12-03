@@ -97,6 +97,8 @@ public static class PortfolioBuild
                     $"WebGL build failed with result {report.summary.result}.");
             }
 
+            MakeWebGLTemplateResponsive(report.summary.outputPath);
+
             Debug.Log($"WebGL build completed: {report.summary.outputPath}");
         }
         finally
@@ -117,6 +119,40 @@ public static class PortfolioBuild
             UnityEngine.Object.DestroyImmediate(duplicate);
             EditorSceneManager.SaveScene(scene);
             Debug.Log("Removed the extra EventSystem from the additive character selector scene.");
+        }
+    }
+
+    private static void MakeWebGLTemplateResponsive(string buildPath)
+    {
+        string buildDirectory = Directory.Exists(buildPath)
+            ? buildPath
+            : Path.GetDirectoryName(buildPath);
+        string indexPath = Path.Combine(buildDirectory, "index.html");
+        string stylePath = Path.Combine(buildDirectory, "TemplateData", "style.css");
+
+        if (!File.Exists(indexPath) || !File.Exists(stylePath))
+        {
+            throw new FileNotFoundException(
+                "The WebGL template is missing its index or stylesheet.",
+                !File.Exists(indexPath) ? indexPath : stylePath);
+        }
+
+        string html = File.ReadAllText(indexPath)
+            .Replace("canvas.style.width = \"960px\";", "canvas.style.width = \"100%\";")
+            .Replace("canvas.style.height = \"600px\";", "canvas.style.height = \"100%\";");
+        File.WriteAllText(indexPath, html);
+
+        string css = File.ReadAllText(stylePath);
+        string responsiveRules = "html, body { width: 100%; height: 100%; overflow: hidden }\n" +
+            "body { padding: 0; margin: 0 }\n" +
+            "#unity-container { position: relative; width: 100%; height: 100%; overflow: hidden }\n" +
+            "#unity-container.unity-desktop { left: auto; top: auto; transform: none }\n" +
+            "#unity-canvas { display: block; width: 100%; height: 100%; background: #231F20 }\n";
+
+        if (!css.Contains("#unity-container { position: relative; width: 100%; height: 100%; overflow: hidden }"))
+        {
+            css = responsiveRules + css;
+            File.WriteAllText(stylePath, css);
         }
     }
 

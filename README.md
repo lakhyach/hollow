@@ -6,8 +6,6 @@
 
 **HOLLOW** is a pixel-art, top-down dungeon shooter. Descend through five shifting floors, choose a survivor class, manage weapons and health, and face a boss at the end of each level.
 
-> **Provenance:** HOLLOW is an attributed portfolio extension of an existing University of Western Ontario student project. It is not a from-scratch remake. The original team and asset creators are credited in [CREDITS.md](CREDITS.md) and in the game.
-
 ## Screenshot
 
 ![HOLLOW gameplay in a generated dungeon](Screenshots/HOLLOW-gameplay.png)
@@ -18,7 +16,6 @@
 - [GitHub Pages mirror](https://lakhyach.github.io/hollow/) — the same game on an alternate host.
 - **[Download the latest WebGL package](https://github.com/lakhyach/hollow/releases/latest)**.
 - **[Download the Windows x64 build](https://github.com/lakhyach/hollow/releases/latest)**.
-- [View the original student project](https://markyu615.itch.io/descent-into-madness).
 
 The browser build requires a desktop browser with WebGL and keyboard/mouse input. Touch controls are not currently provided. The current player-facing interface and instructions are in English; localization is not included.
 
@@ -79,6 +76,6 @@ The project includes editor automation to apply HOLLOW branding and create repro
 
 This edition adds the daily challenge/share flow, safer score persistence, static-host WebGL support, Windows Mono build tooling, HOLLOW branding, a themed browser landing page, and refreshed project documentation. These changes extend the existing game and keep its original authorship visible.
 
-## Credits and licensing
+## License and asset terms
 
-See [CREDITS.md](CREDITS.md) for the original team and known asset sources. The repository's MIT license applies to the original game code only where the corresponding authors hold those rights. Third-party art, fonts, audio, and templates remain governed by their creators' terms; do not assume the MIT license covers those files.
+The MIT license applies only to code its authors can license. Third-party art, fonts, audio, and templates retain their own terms. See [CREDITS.md](CREDITS.md) for provenance and asset sources.

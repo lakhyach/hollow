@@ -29,7 +29,7 @@ public static class PortfolioBranding
 
         AssetDatabase.SaveAssets();
         AssetDatabase.Refresh();
-        Debug.Log("HOLLOW portfolio branding applied. Original project credits remain in the character selector.");
+        Debug.Log("HOLLOW branding applied.");
     }
 
     private static void ApplyStandaloneIcon()
@@ -123,11 +123,12 @@ public static class PortfolioBranding
                     EditorUtility.SetDirty(text);
                     characterNameCount++;
                 }
-                else if (label.StartsWith("Game by ZhenXiao Yu", StringComparison.OrdinalIgnoreCase) ||
-                         label.StartsWith("Original team: ZhenXiao Yu", StringComparison.OrdinalIgnoreCase) ||
-                         label.StartsWith("Based on an existing student project", StringComparison.OrdinalIgnoreCase))
+                else if (label.StartsWith("Game by ", StringComparison.OrdinalIgnoreCase) ||
+                         label.StartsWith("Original team:", StringComparison.OrdinalIgnoreCase) ||
+                         label.StartsWith("Based on an existing student project", StringComparison.OrdinalIgnoreCase) ||
+                         label.StartsWith("An independent extension of an existing student game", StringComparison.OrdinalIgnoreCase))
                 {
-                    text.text = "Based on an existing student project · original team and asset credits in CREDITS.md\nHOLLOW portfolio edition - v1.2.1";
+                    text.text = "An independent extension of an existing student game · provenance in CREDITS.md\nHOLLOW · v1.2.1";
                     EditorUtility.SetDirty(text);
                     creditsCount++;
                 }
@@ -141,7 +142,7 @@ public static class PortfolioBranding
 
         if (creditsCount == 0)
         {
-            throw new InvalidOperationException("The original project credit text was not found; scene was not saved.");
+            throw new InvalidOperationException("The attribution notice was not found; scene was not saved.");
         }
 
         EditorSceneManager.MarkSceneDirty(scene);
@@ -150,6 +151,6 @@ public static class PortfolioBranding
             throw new InvalidOperationException("Unity could not save the updated Character Selector scene.");
         }
 
-        Debug.Log($"Updated {titleImageCount} title image(s), {characterNameCount} class label(s), and retained the original team credit in the Character Selector scene.");
+        Debug.Log($"Updated {titleImageCount} title image(s), {characterNameCount} class label(s), and the attribution notice.");
     }
 }

@@ -9,7 +9,7 @@ HOLLOW continues an existing University of Western Ontario student project origi
 - Madeline Veysey
 - ZhenXiao Yu (Mark Yu)
 
-The HOLLOW portfolio edition is an attributed extension of that project, not a from-scratch remake. Its original authorship is also shown in the game's character-selection credits.
+HOLLOW is an independent extension of that project. The game directs players here for provenance; this file is the canonical record of the original team and known third-party assets.
 
 ## Known third-party assets and learning resources
 
