@@ -38,7 +38,6 @@ public sealed class MobileTouchControls
     private Vector2 move;
     private Vector2 aim = Vector2.right;
     private bool fireHeld;
-    private bool landscapeRequestApplied;
     private bool mapMode;
 
     public Vector2 Move => move;
@@ -210,15 +209,6 @@ public sealed class MobileTouchControls
             }
         }
 
-        if (portrait && Screen.fullScreen && !landscapeRequestApplied && CanLockLandscape())
-        {
-            Screen.autorotateToPortrait = false;
-            Screen.autorotateToPortraitUpsideDown = false;
-            Screen.autorotateToLandscapeLeft = true;
-            Screen.autorotateToLandscapeRight = true;
-            Screen.orientation = ScreenOrientation.AutoRotation;
-            landscapeRequestApplied = true;
-        }
     }
 
     private void BeginAction(TouchAction action, int fingerId, Vector2 point)
