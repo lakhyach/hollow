@@ -1,10 +1,10 @@
-Descent into Madness - WebGL v1.1.0
+HOLLOW — PLAYABLE PORTFOLIO EDITION
 
-This is the browser build of the attributed portfolio edition. Extract the files and serve this folder using a static web server; open index.html through the server (browsers generally block WebAssembly when opened directly from file://).
+Play online: https://lakhyach.github.io/hollow/
+Source and releases: https://github.com/lakhyach/hollow
 
-Live play: https://lakhyach.github.io/Descent-In-To-Madness-Portfolio/
-Source: https://github.com/lakhyach/Descent-In-To-Madness-Portfolio
+This WebGL package is an attributed portfolio edition of the University of Western Ontario student project Descent into Madness. It is not a from-scratch remake. Original team: ZhenXiao Yu (Mark Yu), Mahira Moftah, Dana Al-Kiwifi, and Madeline Veysey.
 
-This is an extension of the University of Western Ontario student team project by Mahira Moftah, Dana Al-kwifi, Madeline Veysey, and ZhenXiao Yu (Mark Yu). Third-party assets remain under their respective authors' licenses. See LICENSE and the project README for attribution and terms.
+Controls: WASD move, mouse aim, click fire, R reload, E interact, 1–9 switch weapons, Tab map, Escape pause, Space dodge.
 
-Controls: WASD move, mouse aim, left click shoot, R reload, E interact, 1-9 switch weapons, Tab map, Esc pause, Space or Shift+WASD dodge.
+Third-party assets and code are governed by their respective licenses. Consult CREDITS.md and LICENSE in the source repository before reuse.
