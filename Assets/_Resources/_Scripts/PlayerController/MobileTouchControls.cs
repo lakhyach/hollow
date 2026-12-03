@@ -76,14 +76,15 @@ public sealed class MobileTouchControls
         moveBase.gameObject.SetActive(false);
         aimBase.gameObject.SetActive(false);
 
-        pauseButton = MakeActionButton(root.transform, "PAUSE", new Vector2(0.10f, 0.77f), new Vector2(72f, 40f), false, TouchAction.Pause);
-        mapButton = MakeActionButton(root.transform, "MAP", new Vector2(0.90f, 0.77f), new Vector2(66f, 40f), false, TouchAction.Map);
+        // Keep navigation in the top safe corners, clear of the active thumb zones.
+        pauseButton = MakeActionButton(root.transform, "PAUSE", new Vector2(0.07f, 0.93f), new Vector2(66f, 36f), false, TouchAction.Pause);
+        mapButton = MakeActionButton(root.transform, "MAP", new Vector2(0.16f, 0.93f), new Vector2(60f, 36f), false, TouchAction.Map);
 
-        rollButton = MakeActionButton(root.transform, "ROLL", new Vector2(0.91f, 0.18f), new Vector2(72f, 72f), true, TouchAction.Roll);
-        useButton = MakeActionButton(root.transform, "USE", new Vector2(0.79f, 0.37f), new Vector2(64f, 46f), false, TouchAction.Use);
-        reloadButton = MakeActionButton(root.transform, "RELOAD", new Vector2(0.92f, 0.38f), new Vector2(76f, 46f), false, TouchAction.Reload);
-        previousWeaponButton = MakeActionButton(root.transform, "−", new Vector2(0.78f, 0.55f), new Vector2(44f, 44f), false, TouchAction.PreviousWeapon);
-        nextWeaponButton = MakeActionButton(root.transform, "+", new Vector2(0.88f, 0.55f), new Vector2(44f, 44f), false, TouchAction.NextWeapon);
+        rollButton = MakeActionButton(root.transform, "ROLL", new Vector2(0.93f, 0.12f), new Vector2(66f, 58f), true, TouchAction.Roll);
+        useButton = MakeActionButton(root.transform, "USE", new Vector2(0.78f, 0.28f), new Vector2(58f, 40f), false, TouchAction.Use);
+        reloadButton = MakeActionButton(root.transform, "RELOAD", new Vector2(0.92f, 0.28f), new Vector2(68f, 40f), false, TouchAction.Reload);
+        previousWeaponButton = MakeActionButton(root.transform, "−", new Vector2(0.79f, 0.44f), new Vector2(40f, 40f), false, TouchAction.PreviousWeapon);
+        nextWeaponButton = MakeActionButton(root.transform, "+", new Vector2(0.91f, 0.44f), new Vector2(40f, 40f), false, TouchAction.NextWeapon);
 
         string portraitLabel = CanLockLandscape() ? "LANDSCAPE\nTAP TO EXPAND" : "ROTATE TO\nLANDSCAPE";
         portraitHint = MakeActionButton(root.transform, portraitLabel, new Vector2(0.5f, 0.5f), new Vector2(270f, 66f), false, TouchAction.Fullscreen);
@@ -168,11 +169,18 @@ public sealed class MobileTouchControls
             if (activeAction == TouchAction.Move && moveFinger == touch.fingerId)
             {
                 UpdateStick(point, moveOrigin, moveBase, moveKnob, ref move, false);
+                // Movement sets the default facing direction. A live right stick always wins.
+                if (aimFinger < 0 && move.sqrMagnitude > DeadZone * DeadZone)
+                {
+                    aim = move.normalized;
+                    HasAim = true;
+                }
             }
             else if (activeAction == TouchAction.Aim && aimFinger == touch.fingerId)
             {
                 UpdateStick(point, aimOrigin, aimBase, aimKnob, ref aim, true);
-                fireHeld = aim.sqrMagnitude > DeadZone * DeadZone;
+                float aimTravel = Vector2.Distance(point, aimOrigin) / (StickRadius * canvas.scaleFactor);
+                fireHeld = aimTravel >= DeadZone;
             }
 
             if (touch.phase == TouchPhase.Ended || touch.phase == TouchPhase.Canceled)

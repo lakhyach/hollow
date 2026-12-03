@@ -226,7 +226,9 @@ public class PlayerControl : MonoBehaviour
 
     private void FireWeaponInput(Vector3 weaponDirection, float weaponAngleDegrees, float playerAngleDegrees, AimDirection playerAimDirection)
     {
-        bool firing = Input.GetMouseButton(0) || (mobileControls != null && mobileControls.FireHeld);
+        // Mobile browsers synthesize mouse-down events from touch. Never let those
+        // events turn a movement touch into fire; only the explicit right stick fires.
+        bool firing = mobileControls != null ? mobileControls.FireHeld : Input.GetMouseButton(0);
         if (firing)
         {
             player.fireWeaponEvent.CallFireWeaponEvent(true, leftMouseDownPreviousFrame, playerAimDirection, playerAngleDegrees, weaponAngleDegrees, weaponDirection);
