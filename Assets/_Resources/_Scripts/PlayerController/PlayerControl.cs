@@ -78,7 +78,8 @@ public class PlayerControl : MonoBehaviour
             }
             if (mobileControls.FullscreenPressed)
             {
-                Screen.fullScreen = !Screen.fullScreen;
+                Screen.fullScreen = true;
+                MobileTouchControls.RequestLandscape();
             }
         }
         if (isPlayerMovementDisabled)

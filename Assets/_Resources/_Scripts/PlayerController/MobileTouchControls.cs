@@ -125,7 +125,17 @@ public sealed class MobileTouchControls
 
     [DllImport("__Internal")]
     private static extern bool HOLLOWCanLockLandscape();
+
+    [DllImport("__Internal")]
+    private static extern void HOLLOWRequestLandscape();
 #endif
+
+    public static void RequestLandscape()
+    {
+#if UNITY_WEBGL && !UNITY_EDITOR
+        HOLLOWRequestLandscape();
+#endif
+    }
 
     public void SetUseAvailable(bool available)
     {
