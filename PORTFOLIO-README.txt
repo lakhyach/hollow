@@ -7,6 +7,6 @@ Attribution and asset terms: https://github.com/lakhyach/hollow/blob/master/CRED
 
 HOLLOW extends an existing University of Western Ontario student project. See CREDITS.md for provenance and asset terms.
 
-Controls: WASD move, mouse aim, click fire, R reload, E interact, 1–9 switch weapons, Tab map and fast-travel, Escape pause, Space dodge.
+Desktop: WASD move, mouse aim, click fire, R reload, E interact, 1–9 switch weapons, Tab map and fast-travel, Escape pause, Space dodge.
 
-The game runs in a desktop browser. Touch controls are not available yet. Third-party assets and code retain their respective licenses.
+Mobile: left stick move, right stick aim and fire; FIRE, ROLL, USE, RELOAD, NEXT, PREV, MAP, PAUSE and FULL are touch controls. Fullscreen landscape is recommended for the room view. Third-party assets and code retain their respective licenses.
