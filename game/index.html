@@ -57,11 +57,11 @@
       }
 
       var buildUrl = "Build";
-      var loaderUrl = buildUrl + "/HollowWebGLBuild.loader.js";
+      var loaderUrl = buildUrl + "/HOLLOW-WebGL-Release.loader.js";
       var config = {
-        dataUrl: buildUrl + "/HollowWebGLBuild.data.unityweb",
-        frameworkUrl: buildUrl + "/HollowWebGLBuild.framework.js.unityweb",
-        codeUrl: buildUrl + "/HollowWebGLBuild.wasm.unityweb",
+        dataUrl: buildUrl + "/HOLLOW-WebGL-Release.data.unityweb",
+        frameworkUrl: buildUrl + "/HOLLOW-WebGL-Release.framework.js.unityweb",
+        codeUrl: buildUrl + "/HOLLOW-WebGL-Release.wasm.unityweb",
         streamingAssetsUrl: "StreamingAssets",
         companyName: "Lakhya Portfolio",
         productName: "HOLLOW",
@@ -103,8 +103,8 @@
       } else {
         // Desktop style: Render the game canvas in a window that can be maximized to fullscreen:
 
-        canvas.style.width = "960px";
-        canvas.style.height = "600px";
+        canvas.style.width = "100%";
+        canvas.style.height = "100%";
       }
 
       loadingBar.style.display = "block";
