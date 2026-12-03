@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.2.1 — cursor and title-screen polish
+
+- Keep the operating-system cursor visible and unlocked; remove the stuck coral placeholder cursor sprite.
+- Replace the title-screen personal-name footer with a clear portfolio-edition attribution notice that points to the repository credits.
+- Replace the landing-page credits/history block with a concise run-loop guide; keep full attribution and asset terms in `CREDITS.md`.
+
+
 ## 1.2.0 — HOLLOW portfolio edition
 
 - Rebranded the project, title screen, player label, standalone application, favicon, and browser page as **HOLLOW**.

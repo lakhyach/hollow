@@ -9,7 +9,7 @@ using UnityEngine.UI;
 public static class PortfolioBranding
 {
     private const string ProductName = "HOLLOW";
-    private const string PortfolioVersion = "1.2.0";
+    private const string PortfolioVersion = "1.2.1";
     private const string IconPath = "Assets/_Branding/HollowIcon.png";
     private const string OriginalTitlePath = "Assets/_Resources/Textures/Sprites/UI/2D UI Pack/Sprites/TitleBG.png";
     private const string HollowTitlePath = "Assets/_Branding/HollowTitleBG.png";
@@ -124,9 +124,10 @@ public static class PortfolioBranding
                     characterNameCount++;
                 }
                 else if (label.StartsWith("Game by ZhenXiao Yu", StringComparison.OrdinalIgnoreCase) ||
-                         label.StartsWith("Original team: ZhenXiao Yu", StringComparison.OrdinalIgnoreCase))
+                         label.StartsWith("Original team: ZhenXiao Yu", StringComparison.OrdinalIgnoreCase) ||
+                         label.StartsWith("Based on an existing student project", StringComparison.OrdinalIgnoreCase))
                 {
-                    text.text = "Original team: ZhenXiao Yu, Mahira Moftah, Dana Al-Kiwifi & Madeline Veysey\nHOLLOW portfolio edition - v1.2.0";
+                    text.text = "Based on an existing student project · original team and asset credits in CREDITS.md\nHOLLOW portfolio edition - v1.2.1";
                     EditorUtility.SetDirty(text);
                     creditsCount++;
                 }

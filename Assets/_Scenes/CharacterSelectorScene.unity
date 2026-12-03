@@ -3133,10 +3133,10 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: 'Original team: ZhenXiao Yu, Mahira Moftah, Dana Al-Kiwifi & Madeline Veysey
+  m_text: 'Based on an existing student project · original team and asset credits in CREDITS.md
 
     HOLLOW
-    portfolio edition - v1.2.0'
+    portfolio edition - v1.2.1'
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: dfe1ba23c638bec49a583843476bb5c9, type: 2}
   m_sharedMaterial: {fileID: 8120199949304618070, guid: dfe1ba23c638bec49a583843476bb5c9, type: 2}

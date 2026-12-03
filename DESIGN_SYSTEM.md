@@ -29,6 +29,7 @@ The browser page uses the same pixel-art language as the game menu: forest olive
 - Stats strip: floor count, classes, and daily-seed feature.
 - Game panel: loading state, live player, fullscreen action, and local-save note.
 - Field guide: keyboard/mouse reference and accessible challenge-seed input.
-- Feature cards and credits: game loop summary, original team, and asset-license context.
+- Run-loop cards: survivor selection, room tactics, and floor progression.
+- Footer: build version, technology, and a link to the repository’s full attribution and asset terms in `CREDITS.md`.
 
 All controls expose visible keyboard focus. Reduced-motion preferences disable smooth scrolling and button transitions. The iframe is loaded only when a player starts a run to avoid a large unexpected download. The embedded game requires a modern desktop browser with WebGL.
