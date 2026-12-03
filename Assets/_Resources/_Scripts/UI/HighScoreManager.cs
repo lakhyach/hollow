@@ -4,13 +4,15 @@ using UnityEngine;
 
 public class HighScoreManager : SingletonMonobehaviour<HighScoreManager>
 {
-    private const string SaveFileName = "DescentIntoMadnessHighScores.json";
+    private const string SaveFileName = "HollowHighScores.json";
+    private const string PreviousSaveFileName = "DescentIntoMadnessHighScores.json";
     private const string LegacySaveFileName = "DungeonGunnerHighScores.dat";
 
     private HighScores highScores = new HighScores();
 
     private string SaveFilePath => Path.Combine(Application.persistentDataPath, SaveFileName);
     private string LegacySaveFilePath => Path.Combine(Application.persistentDataPath, LegacySaveFileName);
+    private string PreviousSaveFilePath => GetPreviousSaveFilePath();
 
     protected override void Awake()
     {
@@ -24,6 +26,14 @@ public class HighScoreManager : SingletonMonobehaviour<HighScoreManager>
 
         if (!File.Exists(SaveFilePath))
         {
+            MigratePreviousPortfolioSave();
+
+            if (File.Exists(SaveFilePath))
+            {
+                LoadScores();
+                return;
+            }
+
             if (File.Exists(LegacySaveFilePath))
             {
                 Debug.LogWarning(
@@ -61,6 +71,47 @@ public class HighScoreManager : SingletonMonobehaviour<HighScoreManager>
         {
             Debug.LogWarning("Could not load the leaderboard. A fresh leaderboard will be used. " + exception.Message);
             highScores = new HighScores();
+        }
+    }
+
+    private string GetPreviousSaveFilePath()
+    {
+        DirectoryInfo companyDirectory = Directory.GetParent(Application.persistentDataPath);
+        DirectoryInfo localLowDirectory = companyDirectory?.Parent;
+        if (localLowDirectory == null)
+        {
+            return null;
+        }
+
+        return Path.Combine(
+            localLowDirectory.FullName,
+            "UWO2024",
+            "Descent into Madness",
+            PreviousSaveFileName);
+    }
+
+    private void MigratePreviousPortfolioSave()
+    {
+        string previousPath = PreviousSaveFilePath;
+        if (string.IsNullOrEmpty(previousPath) || !File.Exists(previousPath))
+        {
+            return;
+        }
+
+        try
+        {
+            string destinationDirectory = Path.GetDirectoryName(SaveFilePath);
+            if (!string.IsNullOrEmpty(destinationDirectory))
+            {
+                Directory.CreateDirectory(destinationDirectory);
+            }
+
+            File.Copy(previousPath, SaveFilePath, false);
+            Debug.Log("Migrated the portfolio edition leaderboard to the HOLLOW save location.");
+        }
+        catch (Exception exception) when (exception is IOException || exception is UnauthorizedAccessException || exception is ArgumentException)
+        {
+            Debug.LogWarning("The previous leaderboard could not be migrated. The original file was left in place. " + exception.Message);
         }
     }
 

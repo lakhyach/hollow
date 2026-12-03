@@ -132,6 +132,6 @@ public static class PortfolioBuild
         }
 
         string projectPath = Directory.GetParent(Application.dataPath).FullName;
-        return Path.Combine(projectPath, "Build", "DescentIntoMadness.exe");
+        return Path.Combine(projectPath, "Build", "HOLLOW.exe");
     }
 }

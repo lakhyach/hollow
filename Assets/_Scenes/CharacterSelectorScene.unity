@@ -1153,10 +1153,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: 'The Chad
-
-
-'
+  m_text: The Vanguard
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: dfe1ba23c638bec49a583843476bb5c9, type: 2}
   m_sharedMaterial: {fileID: 8120199949304618070, guid: dfe1ba23c638bec49a583843476bb5c9, type: 2}
@@ -2331,7 +2328,7 @@ SpriteRenderer:
   m_SortingLayerID: -790355531
   m_SortingLayer: 1
   m_SortingOrder: 0
-  m_Sprite: {fileID: 21300000, guid: 4a1109a07a7a7234f9ee307737bf71ca, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 14ad1f3f70c14b879eb211cb809c2020, type: 3}
   m_Color: {r: 1, g: 0.68589395, b: 0.6084906, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -3136,10 +3133,10 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: 'Game by ZhenXiao Yu, Mahira Moftah, Dana Al-Kiwifi, Madeline Veysey   
-    v1.0.2 last updated March 2024
+  m_text: 'Original team: ZhenXiao Yu, Mahira Moftah, Dana Al-Kiwifi & Madeline Veysey
 
-'
+    HOLLOW
+    portfolio edition - v1.2.0'
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: dfe1ba23c638bec49a583843476bb5c9, type: 2}
   m_sharedMaterial: {fileID: 8120199949304618070, guid: dfe1ba23c638bec49a583843476bb5c9, type: 2}
