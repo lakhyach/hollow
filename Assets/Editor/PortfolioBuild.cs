@@ -64,6 +64,37 @@ public static class PortfolioBuild
         }
     }
 
+    [MenuItem("Tools/Portfolio/Build WebGL")]
+    public static void BuildWebGL()
+    {
+        string outputPath = GetBuildOutputPath();
+        string[] scenes = EditorBuildSettings.scenes
+            .Where(scene => scene.enabled)
+            .Select(scene => scene.path)
+            .ToArray();
+
+        if (scenes.Length == 0)
+        {
+            throw new InvalidOperationException("No enabled scenes are configured in Build Settings.");
+        }
+
+        BuildReport report = BuildPipeline.BuildPlayer(new BuildPlayerOptions
+        {
+            scenes = scenes,
+            locationPathName = outputPath,
+            target = BuildTarget.WebGL,
+            options = BuildOptions.None
+        });
+
+        if (report.summary.result != BuildResult.Succeeded)
+        {
+            throw new InvalidOperationException(
+                $"WebGL build failed with result {report.summary.result}.");
+        }
+
+        Debug.Log($"WebGL build completed: {report.summary.outputPath}");
+    }
+
     private static void RemoveAdditiveMenuEventSystemDuplicate()
     {
         const string scenePath = "Assets/_Scenes/CharacterSelectorScene.unity";
