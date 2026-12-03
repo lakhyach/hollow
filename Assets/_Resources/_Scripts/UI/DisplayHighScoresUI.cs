@@ -17,6 +17,17 @@ public class DisplayHighScoresUI : MonoBehaviour
         GameObject scoreGameObject;
         int rank = 0;
 
+        if (highScores == null || highScores.scoreList == null || highScores.scoreList.Count == 0)
+        {
+            scoreGameObject = Instantiate(GameResources.Instance.scorePrefab, contentAnchorTransform);
+            ScorePrefab emptyState = scoreGameObject.GetComponent<ScorePrefab>();
+            emptyState.rankTMP.text = "—";
+            emptyState.nameTMP.text = "NO RUNS YET";
+            emptyState.levelTMP.text = "Finish a run to record a score.";
+            emptyState.scoreTMP.text = "—";
+            return;
+        }
+
         foreach (Score score in highScores.scoreList)
         {
             rank++;

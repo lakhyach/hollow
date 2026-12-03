@@ -41,8 +41,8 @@ The browser build requires a desktop browser with WebGL and keyboard/mouse input
 | `E` | Interact with chests and tables |
 | `1`–`9` | Switch to a collected weapon |
 | `Space` or `Shift` + movement | Dodge roll |
-| `Tab` | Open the map when the room is clear |
-| `Esc` | Pause when the room is clear |
+| `Tab` | Open the dungeon map; click a visited room to fast-travel |
+| `Esc` | Pause the current run |
 
 ## Daily challenge
 
